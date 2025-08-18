@@ -1,13 +1,28 @@
-import React, { createContext, useState, useContext } from 'react';
+import React, { createContext, useState, useContext, ReactNode } from 'react';
 
-const CategoryContext = createContext();
+type CategoryContextType = {
+  activeCategory: string;
+  setActiveCategory: React.Dispatch<React.SetStateAction<string>>;
+};
 
-export const useCategory = () => useContext(CategoryContext);
+const CategoryContext = createContext<CategoryContextType | undefined>(undefined);
 
-export const CategoryProvider = ({ children }) => {
-  const [activeCategory, setActiveCategory] = useState('nuts');
+export const useCategory = (): CategoryContextType => {
+  const context = useContext(CategoryContext);
+  if (!context) {
+    throw new Error('useCategory must be used within a CategoryProvider');
+  }
+  return context;
+};
 
-  const value = {
+type CategoryProviderProps = {
+  children: ReactNode;
+};
+
+export const CategoryProvider: React.FC<CategoryProviderProps> = ({ children }) => {
+  const [activeCategory, setActiveCategory] = useState<string>('nuts');
+
+  const value: CategoryContextType = {
     activeCategory,
     setActiveCategory,
   };

@@ -48,20 +48,36 @@ const QuoteModal = ({ isOpen, onClose, product }) => {
 
   const backdropVariants = {
     hidden: { opacity: 0 },
-    visible: { opacity: 1 },
+    visible: { opacity: 1, transition: { duration: 0.3 } },
+    exit: { opacity: 0, transition: { duration: 0.2 } },
   };
 
   const modalVariants = {
-    hidden: { opacity: 0, y: -50, scale: 0.95 },
-    visible: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 300, damping: 30 } },
-    exit: { opacity: 0, y: 50, scale: 0.95, transition: { duration: 0.2 } },
+    hidden: { opacity: 0, y: -30, scale: 0.9 },
+    visible: { 
+      opacity: 1, 
+      y: 0, 
+      scale: 1, 
+      transition: { 
+        type: 'spring', 
+        stiffness: 400, 
+        damping: 25,
+        duration: 0.4
+      } 
+    },
+    exit: { 
+      opacity: 0, 
+      y: 30, 
+      scale: 0.9, 
+      transition: { duration: 0.2 } 
+    },
   };
 
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
           variants={backdropVariants}
           initial="hidden"
           animate="visible"
@@ -69,69 +85,91 @@ const QuoteModal = ({ isOpen, onClose, product }) => {
           onClick={onClose}
         >
           <motion.div
-            className="relative w-full max-w-lg m-4 p-8 glass-effect rounded-2xl border border-white/20 shadow-2xl"
+            className="relative w-full max-w-sm sm:max-w-md lg:max-w-lg xl:max-w-xl p-6 sm:p-8 lg:p-10 glass-effect rounded-2xl sm:rounded-3xl lg:rounded-[2rem] border border-white/20 shadow-2xl backdrop-blur-xl card-hover-float"
             variants={modalVariants}
             onClick={(e) => e.stopPropagation()}
           >
-            <button onClick={onClose} className="absolute top-4 right-4 text-gray-600 hover:text-gray-900 transition-colors">
-              <X />
-            </button>
-            <h2 className="font-display text-3xl font-bold text-gray-800 mb-2">Request a Quote</h2>
-            <p className="text-gray-600 mb-6">For <span className="font-semibold text-orange-600">{product.name}</span></p>
+            <motion.button 
+              onClick={onClose} 
+              className="absolute top-3 sm:top-4 lg:top-6 right-3 sm:right-4 lg:right-6 text-gray-600 hover:text-gray-900 transition-all duration-300 hover:scale-110 hover:rotate-90 p-1 lg:p-2 rounded-full hover:bg-gray-100 interactive-element focus-ring-enhanced"
+              whileHover={{ scale: 1.1, rotate: 90 }}
+              whileTap={{ scale: 0.9 }}
+            >
+              <X className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" />
+            </motion.button>
             
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleInputChange}
-                placeholder="Your Name *"
-                className="w-full px-4 py-3 bg-white/50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors input-highlight"
-                required
-              />
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleInputChange}
-                placeholder="Your Email *"
-                className="w-full px-4 py-3 bg-white/50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors input-highlight"
-                required
-              />
-              <input
-                type="text"
-                name="company"
-                value={formData.company}
-                onChange={handleInputChange}
-                placeholder="Company Name (Optional)"
-                className="w-full px-4 py-3 bg-white/50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors input-highlight"
-              />
-              <input
-                type="number"
-                name="quantity"
-                value={formData.quantity}
-                onChange={handleInputChange}
-                placeholder="Quantity (e.g., 10kg) *"
-                className="w-full px-4 py-3 bg-white/50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors input-highlight"
-                required
-              />
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleInputChange}
-                rows={4}
-                placeholder="Additional Message"
-                className="w-full px-4 py-3 bg-white/50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors resize-none input-highlight"
-              />
-              <Button
-                type="submit"
-                size="lg"
-                className="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white py-3"
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.1 }}
+            >
+              <h2 className="heading-primary text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800 mb-2 lg:mb-3">Request a Quote</h2>
+              <p className="body-text text-gray-600 mb-4 sm:mb-6 lg:mb-8 text-sm sm:text-base lg:text-lg">For <span className="font-semibold text-orange-600">{product.name}</span></p>
+            </motion.div>
+            
+            <motion.form 
+              onSubmit={handleSubmit} 
+              className="space-y-3 sm:space-y-4 lg:space-y-5"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay: 0.2 }}
+            >
+              {[
+                { name: 'name', type: 'text', placeholder: 'Your Name *', required: true },
+                { name: 'email', type: 'email', placeholder: 'Your Email *', required: true },
+                { name: 'company', type: 'text', placeholder: 'Company Name (Optional)', required: false },
+                { name: 'quantity', type: 'number', placeholder: 'Quantity (e.g., 10kg) *', required: true },
+              ].map((field, index) => (
+                <motion.div
+                  key={field.name}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
+                >
+                  <input
+                    type={field.type}
+                    name={field.name}
+                    value={formData[field.name]}
+                    onChange={handleInputChange}
+                    placeholder={field.placeholder}
+                    className="w-full px-3 sm:px-4 lg:px-5 py-2.5 sm:py-3 lg:py-4 bg-white/60 border border-gray-300 rounded-lg lg:rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent input-professional text-sm sm:text-base lg:text-lg focus-ring-enhanced"
+                    required={field.required}
+                  />
+                </motion.div>
+              ))}
+              
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: 0.5 }}
               >
-                <Send className="w-5 h-5 mr-2" />
-                Submit Request
-              </Button>
-            </form>
+                <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  rows={4}
+                  placeholder="Additional Message"
+                  className="w-full px-3 sm:px-4 lg:px-5 py-2.5 sm:py-3 lg:py-4 bg-white/60 border border-gray-300 rounded-lg lg:rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent resize-none input-professional text-sm sm:text-base lg:text-lg focus-ring-enhanced"
+                />
+              </motion.div>
+              
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.6 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white py-3 sm:py-4 lg:py-5 btn-professional btn-hover-lift text-sm sm:text-base lg:text-lg focus-ring-enhanced group"
+                >
+                  <Send className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 mr-2 lg:mr-3 transition-transform duration-300 group-hover:translate-x-1" />
+                  Submit Request
+                </Button>
+              </motion.div>
+            </motion.form>
           </motion.div>
         </motion.div>
       )}
