@@ -116,6 +116,7 @@ const Navbar: React.FC = () => {
         </div>
       </nav>
 
+<<<<<<< HEAD
       {/* Mobile Navbar */}
       <nav className="md:hidden sticky top-0 z-50 bg-white/90 border-b border-orange-200/20 shadow-sm">
         <div className="flex justify-between items-center px-4 py-2">
@@ -189,6 +190,77 @@ const Navbar: React.FC = () => {
           </div>
         )}
       </nav>
+=======
+      {/* Mobile Category Toggle (Only on /products) */}
+      {showCategoryToggle && (
+        <div className="md:hidden flex justify-center gap-3 sm:gap-4 py-3 sm:py-4 bg-white/90 backdrop-blur-md border-b border-orange-200/20 shadow-sm">
+          {['spices', 'nuts'].map((category) => (
+            <button
+              key={category}
+              onClick={() => setActiveCategory(category)}
+              className={`relative px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-sm sm:text-base font-medium transition-all duration-300 hover-scale focus-ring-enhanced interactive-element ${
+                activeCategory === category
+                  ? 'text-white'
+                  : 'text-gray-600 hover:text-orange-600'
+              }`}
+            >
+              {activeCategory === category && (
+                <motion.div
+                  layoutId="category-highlight"
+                  className="absolute inset-0 bg-gradient-to-r from-orange-500 to-red-500 rounded-full shadow-md border border-orange-400/30"
+                  transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                />
+              )}
+              <span className="relative z-10 capitalize font-semibold">{category}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Bottom Navbar (Mobile) */}
+      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden">
+        <div className="glass-effect backdrop-professional bg-white/90 border-t border-orange-200/30 flex justify-around items-center py-2 sm:py-3 shadow-xl">
+          {navItems.map((item) => (
+            <Link
+              key={item.name}
+              to={item.path}
+              aria-label={item.name}
+              className={`flex flex-col items-center text-xs sm:text-sm transition-all duration-300 hover-scale p-2 sm:p-2.5 rounded-lg interactive-element focus-ring-enhanced ${
+                isActive(item.path) ? 'text-orange-600' : 'text-gray-600 hover:text-orange-600'
+              }`}
+            >
+              <div className="transition-transform duration-300 hover:scale-110 hover:rotate-3 relative">
+                {item.icon}
+                {/* Active indicator glow */}
+                {isActive(item.path) && (
+                  <div className="absolute inset-0 bg-orange-500/20 rounded-full blur-sm animate-pulse" />
+                )}
+              </div>
+              <span className="mt-1 font-medium tracking-wide">{item.name}</span>
+              {isActive(item.path) && (
+                <motion.div
+                  layoutId="mobileActiveTab"
+                  className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-orange-500 rounded-full shadow-sm"
+                  transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                />
+              )}
+            </Link>
+          ))}
+          <Button
+            size="icon"
+            className="rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-lg btn-professional btn-hover-lift w-10 h-10 sm:w-12 sm:h-12 group focus-ring-enhanced interactive-element"
+            onClick={handleGetQuote}
+            aria-label="Get Quote"
+          >
+            <ShoppingBag className="h-4 w-4 sm:h-5 sm:w-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3" />
+            {/* Button glow effect */}
+            <div className="absolute inset-0 bg-gradient-to-r from-orange-400 to-red-400 rounded-full opacity-0 group-hover:opacity-30 transition-opacity duration-300 blur-sm" />
+          </Button>
+        </div>
+        {/* Safe area for mobile devices with home indicator */}
+        <div className="h-4 sm:h-6 bg-white/80 backdrop-blur-md" />
+      </div>
+>>>>>>> 0a3580764529c9668cb7b8eb6c6a8eefe7d94610
     </>
   );
 };

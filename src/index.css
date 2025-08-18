@@ -1,162 +1,166 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+import React, { useState } from 'react';
+import { Helmet } from 'react-helmet';
+import { motion } from 'framer-motion';
+import { Mail, Phone, MapPin, Send, Facebook, Instagram, Twitter } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/components/ui/use-toast';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+const ContactPage = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+  const { toast } = useToast();
 
-:root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 25 95% 53%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96%;
-  --secondary-foreground: 222.2 84% 4.9%;
-  --muted: 210 40% 96%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96%;
-  --accent-foreground: 222.2 84% 4.9%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 25 95% 53%;
-  --radius: 0.5rem;
-}
+  const contactInfo = [
+    { icon: Phone, details: '+1 (555) 123-4567', href: 'tel:+15551234567' },
+    { icon: Mail, details: 'hello@guggulr.com', href: 'mailto:hello@guggulr.com' },
+    { icon: MapPin, details: '123 Spice Street, NY', href: '#' },
+  ];
 
-body {
-  font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #fef7ed 0%, #fff7ed 50%, #fef3c7 100%);
-  color: hsl(var(--foreground));
-  min-height: 100vh;
-}
+  const socialLinks = [
+    { icon: Facebook, href: '#' },
+    { icon: Instagram, href: '#' },
+    { icon: Twitter, href: '#' },
+  ];
 
-.font-display {
-  font-family: 'Playfair Display', serif;
-}
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
 
-.gradient-text {
-  background: linear-gradient(135deg, #f97316, #ea580c, #dc2626);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) {
+      toast({
+        title: "Please fill in all required fields",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    const contactSubmissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
+    contactSubmissions.push({ ...formData, id: Date.now() });
+    localStorage.setItem('contactSubmissions', JSON.stringify(contactSubmissions));
 
-.glass-effect {
-  background: rgba(255, 255, 255, 0.25);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
+    toast({
+      title: "✅ Message sent successfully!",
+      description: "Thank you for contacting us. We'll get back to you shortly."
+    });
+    setFormData({ name: '', email: '', message: '' });
+  };
 
-.spice-pattern {
-  background-image: 
-    radial-gradient(circle at 20% 50%, rgba(251, 146, 60, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(239, 68, 68, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 40% 80%, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
-}
+  return (
+    <>
+      <Helmet>
+        <title>Contact Guggulr Global Foods - Get in Touch</title>
+        <meta name="description" content="Contact Guggulr Global Foods for inquiries about premium nuts, spices, bulk orders, and corporate gifting. We're here to help with all your needs." />
+        <meta property="og:title" content="Contact Guggulr Global Foods - Get in Touch" />
+        <meta property="og:description" content="Contact Guggulr Global Foods for inquiries about premium nuts, spices, bulk orders, and corporate gifting. We're here to help with all your needs." />
+      </Helmet>
 
-.floating-animation {
-  animation: float 6s ease-in-out infinite;
-}
+      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 relative overflow-hidden">
+        {/* Decorative Background */}
+        <div className="absolute -top-32 -left-32 w-96 h-96 bg-orange-200/40 rounded-full blur-3xl -z-10" />
+        <div className="absolute -bottom-40 -right-40 w-[28rem] h-[28rem] bg-yellow-200/40 rounded-full blur-3xl -z-10" />
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            {/* Contact Info */}
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              className="space-y-8"
+            >
+              <h1 className="font-display text-5xl font-extrabold text-gray-900">Get in Touch</h1>
+              <p className="text-lg text-gray-600 leading-relaxed">
+                Have a question, a comment, or a craving? We'd love to hear from you. 
+                Fill out the form or connect with us directly below.
+              </p>
+              
+              <div className="space-y-4">
+                {contactInfo.map((info, index) => (
+                  <motion.a 
+                    key={index}
+                    href={info.href}
+                    className="flex items-center space-x-4 text-gray-700 hover:text-orange-600 transition-colors"
+                    whileHover={{ x: 8 }}
+                  >
+                    <div className="p-3 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-md">
+                      <info.icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-lg">{info.details}</span>
+                  </motion.a>
+                ))}
+              </div>
 
-.hover-lift {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
+              <div className="flex space-x-6 pt-6">
+                {socialLinks.map((social, index) => (
+                  <motion.a 
+                    key={index}
+                    href={social.href}
+                    className="text-gray-500 hover:text-orange-600 transition-colors"
+                    whileHover={{ scale: 1.2, rotate: 5 }}
+                  >
+                    <social.icon className="w-7 h-7" />
+                  </motion.a>
+                ))}
+              </div>
+            </motion.div>
 
-.hover-lift:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-}
+            {/* Contact Form */}
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              className="bg-white/80 backdrop-blur-lg p-10 rounded-3xl shadow-xl border border-orange-100"
+            >
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <input
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  placeholder="Your Name *"
+                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all"
+                  required
+                />
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  placeholder="Your Email *"
+                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all"
+                  required
+                />
+                <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  rows={5}
+                  placeholder="Your Message *"
+                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all resize-none"
+                  required
+                />
+                <Button 
+                  type="submit"
+                  size="lg" 
+                  className="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white py-3 rounded-xl shadow-lg transition-transform hover:scale-[1.02]"
+                >
+                  <Send className="w-5 h-5 mr-2" />
+                  Send Message
+                </Button>
+              </form>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
 
-.glowing-icon {
-  transition: all 0.3s ease;
-}
-
-.glowing-icon:hover {
-  color: hsl(var(--primary));
-  text-shadow: 0 0 15px hsla(var(--primary), 0.8);
-}
-
-.input-highlight:focus {
-  box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--primary));
-}
-
-.circular-text {
-  position: absolute;
-  width: 150px; /* Adjust as needed for circle size */
-  height: 150px; /* Adjust as needed for circle size */
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #fff;
-  text-align: center;
-  overflow: hidden;
-  border: 2px solid #f97316; /* Orange border */
-  background: linear-gradient(45deg, #f97316, #ea580c);
-  box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
-  animation: rotate 10s linear infinite;
-}
-
-@keyframes rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.text-on-path {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-}
-
-.text-on-path textPath {
-  font-size: 1.1em;
-  font-weight: bold;
-  fill: #fff;
-  text-transform: uppercase;
-}
-
-.circular-text .content {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  font-family: 'Inter', sans-serif;
-  color: #fff;
-  font-weight: bold;
-  font-size: 0.9em;
-}
-
-.circular-inner-image {
-  position: absolute;
-  width: 90%;
-  height: 90%;
-  border-radius: 50%;
-  object-fit: cover;
-  z-index: 0;
-}
-html, body {
-  overflow-x: hidden;
-  touch-action: pan-y;
-  -webkit-overflow-scrolling: touch;
-}
-
-
-
-img {
-  -webkit-user-drag: none;
-  -khtml-user-drag: none;
-  -moz-user-drag: none;
-  -o-user-drag: none;
-  pointer-events: auto;
-}
+export default ContactPage;
